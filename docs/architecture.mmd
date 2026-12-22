@@ -1,0 +1,20 @@
+flowchart LR
+    G["Guest on WhatsApp\n(EN / HI / Hinglish / Regional / Voice Note)"] --> KWA["Kipps WhatsApp Agent"]
+    KWA -->|POST /webhook/kipps\nHMAC + Rate Limit + Idempotency| API["FastAPI Webhook Service"]
+
+    subgraph Pipeline["Autonomous Journey: TRIGGER -> DECIDE -> ACT -> FOLLOW-UP -> ESCALATE"]
+        API --> SAVE["1. SAVE\nUpsert Kipps Contact & SQLite State"]
+        SAVE --> GUARD{"Takeover / STOP /\nPrompt Injection?"}
+        GUARD -->|Yes| HALT["Silence AI / Opt-Out (LOST) / Refuse"]
+        GUARD -->|No| BRAIN["2. DECIDE\nAgentBrain + Language Detect\n+ Deterministic rules.py"]
+        BRAIN --> ESC{"Escalate Trigger?\n(Conf<0.6, Neg, >10 pax,\nDiscount>10%, Host)"}
+        ESC -->|Yes| HANDOFF["5. ESCALATE\n3-Line Summary -> Slack/Host WA\n+ Handoff Menu Buttons"]
+        ESC -->|No| TOOLS["3. ACT\nAvailability -> Pricing -> Payment Link"]
+        TOOLS --> REPLY["Send WhatsApp Reply\n(24h Window / Template Check)"]
+        TOOLS --> SCHED["4. FOLLOW-UP (APScheduler + SQLite)\n24h Nudge -> 72h Slow-Date Offer\n-> Voice Fallback (09-21 IST)\n-> Check-in Reminder -> Review (REPEAT_GUEST)"]
+    end
+
+    SAVE <--> KC["KippsClient Interface\n(MockKippsClient / RealKippsClient)"]
+    KC <--> KCRM["Kipps Contacts CRM\n+ WhatsApp + Voice API"]
+    API <--> DB[("SQLiteStore\nJobs, Takeover, Events, Idempotency")]
+    API --> DASH["Read-Only Dashboard\nGET /dashboard"]

@@ -1,0 +1,38 @@
+{
+  "property_id": "villa-saffron-lonavala",
+  "name": "Saffron Hills Villa",
+  "location": "Lonavala, Maharashtra",
+  "rooms": 4,
+  "max_guests": 10,
+  "base_guests": 4,
+  "price_per_night_inr": 12000,
+  "weekend_surcharge_percent": 20,
+  "extra_guest_fee_inr": 1200,
+  "cleaning_fee_inr": 1000,
+  "check_in_time": "13:00 (1:00 PM)",
+  "check_out_time": "11:00 (11:00 AM)",
+  "rules": [
+    "No loud outdoor music after 10:00 PM as per Lonavala municipal norms.",
+    "Valid government photo ID required for all guests at check-in.",
+    "Smoking is allowed only in the outdoor garden and terrace areas.",
+    "Pets are welcome on prior confirmation (cleaning deposit may apply).",
+    "50% advance payment confirms the booking; balance due at check-in."
+  ],
+  "parking": "Free private covered parking inside the villa compound for up to 3 SUVs/cars, with 24x7 gated security and an EV 15A charging socket.",
+  "directions": "Take Mumbai-Pune Expressway, exit at Lonavala (Khandala exit), drive 4.2 km toward Tungarli Lake Road, turn left after Saffron Arch Gate. Caretaker Ramesh (+91-98000-11223) will receive you. Maps pin: https://maps.example.com/saffron-hills-villa",
+  "amenities": [
+    "Private temperature-friendly plunge pool",
+    "High-speed 100 Mbps Wi-Fi with inverter backup",
+    "Fully equipped kitchen + optional home-cooked Maharashtrian meals",
+    "Lawn & bonfire seating",
+    "Smart TV & board games"
+  ],
+  "faqs": {
+    "breakfast": "Complimentary morning tea/coffee is included. Home-cooked breakfast and dinner can be arranged by our caretaker at Rs. 450 per person per meal.",
+    "pool": "Yes, there is a private 24x12 ft pool exclusively for your group. Pool timings are 7:00 AM to 10:00 PM.",
+    "wifi": "Yes, 100 Mbps fiber Wi-Fi with full power backup is available across all 4 bedrooms and the living room.",
+    "pets": "Pets are welcome with prior intimation; please keep them off the beds and pool.",
+    "cancellation": "Free cancellation up to 7 days before check-in. 50% refund between 3-7 days before check-in.",
+    "early_checkin": "Early check-in depends on previous guest checkout; we can confirm 1 day prior via the host."
+  }
+}

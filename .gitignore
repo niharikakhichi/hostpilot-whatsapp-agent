@@ -1,0 +1,17 @@
+# Secrets & local env
+.env
+*.env.local
+!.env.example
+
+# Python & virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pyc
+# Local SQLite databases & logs
+*.db
+*.db-journal
+*.log
+kipps_api.yaml
